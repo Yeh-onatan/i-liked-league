@@ -1,3 +1,5 @@
+ai generated desc because lazy
+
 # League of Legends MidTerm Project
 
 This is a web-based interactive map project for League of Legends. It features an interactive map with clickable areas for various jungle camps and lanes, providing detailed information about each.
