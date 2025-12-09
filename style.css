@@ -1,0 +1,323 @@
+html {
+    scroll-behavior: smooth;
+}
+.video-background {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    object-fit: cover;
+}
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    transition: background-image 0.5s ease-in-out;
+}
+.scroll-prompt {
+    position: fixed;
+    width: 100%;
+    padding: 1rem;
+    top: -5%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    text-align: center;
+    z-index: 1;
+    font-size: clamp(16px, 2.5vw, 24px);
+    color: #e0fe1b;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.75);
+    
+}
+
+.content1 {
+    position: relative;
+    width: 50%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+}
+
+.champBG-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin-top: 70%;
+}
+
+.champBG {
+    width: 200%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out; 
+}
+
+.champBG.fade-in {
+    opacity: 1;
+}
+
+.champBG.fade-out {
+    opacity: 0;
+}
+
+.champions-wrapper {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+}
+
+.fade-in {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+}
+
+.namesec {
+    opacity: 0;
+    transition: 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(0px);
+    position: absolute;
+    top: -2%;
+    left: -45%;
+    width: 200%;
+    height: auto;
+    z-index: 10;
+}
+
+.KATA {
+    opacity: 0;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-100px);
+    position: absolute;
+    top: 3%;
+    left: -30%;
+    width: 60%;
+    height: auto;
+    z-index: 1;
+}
+
+.LUCI {
+    opacity: 0;
+    transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-100px);
+    position: absolute;
+    top: 29%;
+    left: -20%;
+    width: 40%;
+    height: auto;
+    z-index: 1;
+}
+
+.EKKO {
+    opacity: 0;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-100px);
+    position: absolute;
+    top: 45%;
+    left: -2%;
+    width: 35%;
+    height: auto;
+    z-index: 2;
+}
+
+.RYZE {
+    opacity: 0;
+    transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-100px);
+    position: absolute;
+    bottom: 7%;
+    left: -25%;
+    width: 30%;
+    height: auto;
+    z-index: 1;
+}
+
+.RIVENRIGHT {
+    opacity: 0;
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-100px);
+    position: absolute;
+    bottom: 10%;
+    left: -7%;
+    width: 50%;
+    height: auto;
+    z-index: 3;
+}
+
+.RIVEN {
+    opacity: 0;
+    transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(100px);
+    position: absolute;
+    bottom: 7%;
+    right: 5%;
+    width: 50%;
+    height: auto;
+    z-index: 4;
+}
+
+.TALON {
+    opacity: 0;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(100px);
+    position: absolute;
+    top: 30%;
+    right: -15%;
+    width: 40%;
+    height: auto;
+    z-index: 2;
+}
+
+.ZAC {
+    opacity: 0;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(100px);
+    position: absolute;
+    top: 5%;
+    right: -20%;
+    width: 45%;
+    height: auto;
+    z-index: 1;
+}
+
+.ZOE {opacity: 0;
+    transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(100px);
+    position: absolute;
+    top: 20%;
+    right: -40%;
+    width: 40%;
+    height: auto;
+    z-index: 1;
+}
+
+.RENEK {
+    opacity: 0;
+    transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(100px);
+    position: absolute;
+    bottom: 5%;
+    right: -40%;
+    width: 60%;
+    height: auto;
+    z-index: 3;
+}
+
+.KHA {
+    opacity: 0;
+    transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(-100px); 
+    position: absolute;
+    top: 5%;
+    right: 30%;
+    width: 45%;
+    height: auto;
+    z-index: 1;
+}
+
+.divider {
+    height: 5px; 
+    background-color: #e0fe1b;
+    border-top: 40px black;
+    margin: 0; 
+    z-index: 3;
+}
+
+.new-background {
+    position: relative;
+    background-image: url('MainResources/howlingAbyss.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.main-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    aspect-ratio: 1/1;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.mapBG {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 5;
+}
+
+.mainMap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.invisible-map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: auto;
+}
+.site-footer {
+    width: 100%;
+    padding: 2rem 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    text-align: center;
+}
+
+.site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-footer h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.site-footer img {
+    height: 50px;
+    margin: 0 1rem;
+    vertical-align: middle;
+}
+
+.site-footer .credits {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #ccc;
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #e4e4e4;
+            background-color: #0A1428;
+            overflow-x: hidden;
+        }
+
+        .mainBG {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(120deg, #0A1428 0%, #091428 100%);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .mainBG::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url("mapResources/AncientKrugs.png");
+            opacity: 0.3;
+        }
+
+        .BG {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .BG-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #C89B3C;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: 1rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            fill: #C89B3C;
+        }
+
+        .krugs-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .krugs-card {
+            padding: 1.5rem;
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 6px;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .krugs-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(200, 155, 60, 0.4);
+        }
+
+        .krugs-title {
+            color: #C89B3C;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+        }
+
+        .map {
+            width: 100%;
+            height: 400px;
+            background: #091428;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .map video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .map video.active {
+            opacity: 1;
+        }
+        
+        .site-footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .site-footer img {
+            height: 50px;
+            margin: 0 1rem;
+            vertical-align: middle;
+        }
+
+        .site-footer .credits {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .krugs-overview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mainBG"></div>
+    
+    <section class="BG">
+        <div class="BG-content">
+            <h1 class="title">ANCIENT KRUGS</h1>
+
+            <section class="features">
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M12 2L1 21h22L12 2zm0 3.83L19.17 19H4.83L12 5.83zM11 16h2v2h-2zm0-6h2v4h-2z"/>
+                    </svg>
+                    <h3>Health</h3>
+                    <p>1350 − 3172.5 (based on level)</p>
+                </div>
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                    </svg>
+                    <h3>Reward</h3>
+                    <p>15 Ancient Krug + 10 Medium Krug + 14x6 Small Krugs</p>
+                </div>
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <h3>Spawn</h3>
+                    <p>01:42</p>
+                </div>
+            </section>
+
+            <div class="krugs-overview">
+                <div class="krugs-card" data-video="krugs">
+                    <h3 class="krugs-title">The Krug camp</h3>
+                    <p>Summoner's Rift features one Ancient Krug and one medium Krug, which spawn a total of eight lesser Krugs upon defeat, 
+                        rewarding gold and experience while having lower levels and a despawn timer.</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map">
+                    <img src="mapResources/AncientKrugs.png" alt="Baron Spawn" id="default-map">
+                    <video id="krugs-video" muted loop playsinline>
+                        <source src="mapResources/krugs.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <ul>
+                    <li>
+                        <h2>Copyrights &copy;</h2>
+                        <img src="../MainResources/riot.png" alt="Riot Games Logo">
+                        <img src="../MainResources/LOL.png" alt="League of Legends Logo">
+                        <p class="credits">The images and videos used are not owned by the maker of this page and is credited to the rightful owners</p>
+                        <p class="credits"><i>Krug camp </i>https://leagueoflegends.fandom.com/wiki/Krug_camp</p>
+                        <p class="credits">All Rights Reserved&reg; 2024</p>
+                    </li>
+                </ul>
+            </footer>
+            
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const krugsCards = document.querySelectorAll('.krugs-card');
+            const defaultMap = document.getElementById('default-map');
+            const krugsVideo = document.getElementById('krugs-video');
+            
+            function resetDisplay() {
+                defaultMap.style.opacity = '1';
+                krugsVideo.pause();
+                krugsVideo.classList.remove('active');
+            }
+
+            krugsCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const videoType = card.getAttribute('data-video');
+                    
+                    if (videoType === 'krugs') {
+                        defaultMap.style.opacity = '0';
+                        krugsVideo.classList.add('active');
+                        krugsVideo.currentTime = 0;
+                        krugsVideo.play().catch(e => {
+                            console.error('Error playing video:', e);
+                        });
+                    }
+                });
+
+                card.addEventListener('mouseleave', resetDisplay);
+            });
+
+            // Initial reset
+            resetDisplay();
+        });
+    </script>
+</body>
+</html>

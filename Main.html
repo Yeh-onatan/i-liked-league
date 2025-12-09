@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>MIDTERM PROJECT</title>
+</head>
+<body>
+    <video class="video-background" autoplay muted loop playsinline>
+        <source src="MainResources/video bg.mp4" type="video/mp4">
+    </video>
+    
+    <div class="scroll-prompt">
+        <h1 id = "scroll">SCROLL DOWN</h1>
+    </div>  
+
+    <div class="content1">
+        <div class="champBG-container">
+            <img src="MainResources/ChampsBG.png" class="champBG" alt="Background">
+            <div class="champions-wrapper">
+                <img src="MainResources/NAME_SEC.png" class="namesec" alt="Jonathan M. Manaloto || CEIT-37-301A">
+                <img src="MainResources/KATA.png" class="KATA champion-image" alt="Katarina">
+                <img src="MainResources/EKKO.png" class="EKKO champion-image" id="EKKO" alt="Ekko">
+                <img src="MainResources/LUCI.png" class="LUCI champion-image" alt="Lucian">
+                <img src="MainResources/RIVENRIGHT.png" class="RIVENRIGHT champion-image" alt="Riven Right">
+                <img src="MainResources/RIVEN.png" class="RIVEN champion-image" alt="Riven">
+                <img src="MainResources/TALON.png" class="TALON champion-image" alt="Talon">
+                <img src="MainResources/ZAC.png" class="ZAC champion-image" alt="Zac">
+                <img src="MainResources/ZOE.png" class="ZOE champion-image" alt="Zoe">
+                <img src="MainResources/KHA.png" class="KHA champion-image" alt="Kha'Zix">
+                <img src="MainResources/RENEK.png" class="RENEK champion-image" alt="Renekton">
+                <img src="MainResources/RYZE.png" class="RYZE champion-image" alt="Ryze">
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="new-background">
+        <div class="main-container">
+            <img src="MainResources/MapBG.png" class="mapBG" alt="Map Background">
+            <div class="map-container">
+                <img src="MainResources/MapOverlay.png" class="mainMap" alt="Main Map">
+                <img src="MainResources/MapOverlay.png" 
+                     class="invisible-map" 
+                     alt="Clickable Areas"
+                     usemap="#mapAreas">
+
+                <map name="mapAreas">
+        <!-----------------TOP SIDE------------------------>
+
+                <area target="_blank" 
+                alt="Gromp" 
+                title="Gromp" 
+                href="CampsHTML/Gromp.html" 
+                coords="359,655,437,588" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Blue Sentinel" 
+                title="Blue Sentinel" 
+                href="CampsHTML/BlueSentinel.html" 
+                coords="492,688,596,618" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Wolves" 
+                title="Wolves" 
+                href="CampsHTML/Wolves.html" 
+                coords="488,789,592,719" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Baron" 
+                title="Baron Pit" 
+                href="CampsHTML/Baron.html" 
+                coords="577,527,707,436"
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Ancient Krugs" 
+                title="Ancient Krugs" 
+                href="CampsHTML/AncientKrugs.html" 
+                coords="722,426,826,371"
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Red Brambleback" 
+                title="Red Brambleback" 
+                href="CampsHTML/RedBrambleback.html" 
+                coords="760,520,864,448" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Crimson Raptors" 
+                title="Crimson Raptors" 
+                href="CampsHTML/CrimsonRaptors.html" 
+                coords="840,608,933,534" 
+                shape="rect">
+       <!-----------------BOT SIDE------------------------>
+
+                <area target="_blank" 
+                alt="Wolves" 
+                title="Wolves" 
+                href="CampsHTML/Wolves.html" 
+                coords="1097,596,1197,672" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Blue Sentinel" 
+                title="Blue Sentinel" 
+                href="CampsHTML/BlueSentinel.html" 
+                coords="1108,690,1208,766"
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Gromp" 
+                title="Gromp" 
+                href="CampsHTML/Gromp.html" 
+                coords="1264,729,1340,796" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Dragon" 
+                title="Dragon Pit" 
+                href="CampsHTML/Dragon.html" 
+                coords="1000,862,1118,963"
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Red Brambleback" 
+                title="Red Brambleback" 
+                href="CampsHTML/RedBrambleback.html" 
+                coords="836,834,944,924" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Ancient Krugs" 
+                title="Ancient Krugs" 
+                href="CampsHTML/AncientKrugs.html" 
+                coords="880,951,980,1009" 
+                shape="rect">
+
+                <area target="_blank" 
+                alt="Crimson Raptors" 
+                title="Crimson Raptors" 
+                href="CampsHTML/CrimsonRaptors.html" 
+                coords="751,761,858,836" 
+                shape="rect">
+        <!-----------------LANES------------------------>
+
+                <area target="_blank" 
+                alt="Mid Lane" 
+                title="Mid Lane" 
+                href="LanesHTML/MidLane.html" 
+                coords="904,608,737,734,792,776,974,652"
+                shape="poly">
+
+                <area target="_blank" 
+                alt="Top Lane" 
+                title="Top Lane" 
+                href="LanesHTML/TopLane.html" 
+                coords="392,331,321,394,295,482,374,483,558,353,564,292" 
+                shape="poly">
+                
+                <area target="_blank" 
+                alt="Bottom Lane" 
+                title="Bottom Lane" 
+                href="LanesHTML/BottomLane.html" 
+                coords="1172,1068,1364,884,1454,868,1434,963,1325,1088,1197,1130"
+                shape="poly">
+                </map>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="site-footer">
+        <ul>
+            <li>
+                <h2>Copyrights &copy;</h2>
+                <img src="MainResources/riot.png" alt="Riot Games Logo">
+                <img src="MainResources/LOL.png" alt="League of Legends Logo">
+                <p class="credits">The images and videos used are not owned by the maker of this page and is credited to the rightful owners</p>
+                <p class="credits">All Rights Reserved&reg; 2024</p>
+            </li>
+        </ul>
+    </footer>
+    <script src="script.js"></script>
+    <script src="mapResizer.js"></script>
+    <script> imageMapResize(); </script>
+</body>
+</html>

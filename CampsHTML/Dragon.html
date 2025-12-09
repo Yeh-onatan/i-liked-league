@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #e4e4e4;
+            background-color: #0A1428;
+            overflow-x: hidden;
+        }
+
+        .mainBG {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(120deg, #0A1428 0%, #091428 100%);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .bg-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .bg-slideshow img.active {
+            opacity: 0.5;
+        }
+
+        .BG {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .BG-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #C89B3C;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: 1rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            fill: #C89B3C;
+        }
+
+        .dragon-abilities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+            margin: 2rem auto;
+            max-width: 1200px;
+        }
+
+        .ability-card {
+            padding: 1rem;
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ability-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(200, 155, 60, 0.4);
+        }
+
+        .elder-dragon-card {
+            grid-column: 2 / 4;
+            grid-row: 2;
+            background: rgba(20, 30, 60, 0.9);
+            border: 2px solid #C89B3C;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(200, 155, 60, 0.2);
+        }
+
+        .elder-dragon-card:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        .elder-dragon-card .ability-title {
+            font-size: 1.4rem;
+            color: #FFD700;
+        }
+
+        .ability-title {
+            color: #C89B3C;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+        }
+
+        .map {
+            width: 100%;
+            height: 400px;
+            background: #091428;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: opacity 0.3s ease;
+        }
+        
+        .map video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .map video.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .dragon-abilities {
+                grid-template-columns: 1fr;
+            }
+
+            .elder-dragon-card {
+                grid-column: 1;
+                grid-row: 4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-slideshow">
+        <img src="mapResources/ChemtechDrake.png" alt="Dragon Background 1" class="active">
+        <img src="mapResources/CloudDrake.png" alt="Dragon Background 2">
+        <img src="mapResources/HextechDrake.png" alt="Dragon Background 3">
+        <img src="mapResources/InfernalDrake.png" alt="Dragon Background 4">
+        <img src="mapResources/MountainDrake.png" alt="Dragon Background 5">
+        <img src="mapResources/OceanDrake.png" alt="Dragon Background 6">
+        <img src="mapResources/ElderDrake.png" alt="Dragon Background 7">
+    </div>
+    
+    <section class="BG">
+        <div class="BG-content">
+            <h1 class="title">Dragons</h1>
+
+            <section class="features">
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M12 2L1 21h22L12 2zm0 3.83L19.17 19H4.83L12 5.83zM11 16h2v2h-2zm0-6h2v4h-2z"/>
+                    </svg>
+                    <h3>Health</h3>
+                    <p>5730 − 10290 (based on level) / 9230 − 13790 (based on level)</p>
+                </div>
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                    </svg>
+                    <h3>Reward</h3>
+                    <p>25 Gold<br>150 − 330 (based on level)</p>
+                </div>
+                <div class="feature">
+                    <svg class="feature-icon" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                    <h3>Spawn</h3>
+                    <p>05:00</p>
+                </div>
+            </section>
+
+            <div class="dragon-abilities">
+                <div class="ability-card" data-dragon="ocean">
+                    <h3 class="ability-title">Ocean Dragon</h3>
+                    <p>Grants increased cooldown reduction and mana regeneration</p>
+                </div>
+                <div class="ability-card" data-dragon="infernal">
+                    <h3 class="ability-title">Infernal Dragon</h3>
+                    <p>Provides bonus attack damage and ability power</p>
+                </div>
+                <div class="ability-card" data-dragon="cloud">
+                    <h3 class="ability-title">Cloud Dragon</h3>
+                    <p>Increases movement speed and ultimate ability cooldown reduction</p>
+                </div>
+                <div class="ability-card elder-dragon-card" data-dragon="elder">
+                    <h3 class="ability-title">Elder Dragon</h3>
+                    <p>Executes low health enemies and amplifies other dragon buffs</p>
+                </div>
+                <div class="ability-card" data-dragon="mountain">
+                    <h3 class="ability-title">Mountain Dragon</h3>
+                    <p>Provides bonus armor and magic resistance</p>
+                </div>
+                <div class="ability-card" data-dragon="hextech">
+                    <h3 class="ability-title">Hextech Dragon</h3>
+                    <p>Grants ability haste and attack speed</p>
+                </div>
+                <div class="ability-card" data-dragon="chemtech">
+                    <h3 class="ability-title">Chemtech Dragon</h3>
+                    <p>Increases damage dealt to targets with more current health</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map">
+                    <img src="mapResources/ElderDrake.png" alt="Default Dragon Map" id="default-map">
+                    <video id="ocean-video" muted loop playsinline>
+                        <source src="mapResources/ocean_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="infernal-video" muted loop playsinline>
+                        <source src="mapResources/inf_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="cloud-video" muted loop playsinline>
+                        <source src="mapResources/cloud_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="elder-video" muted loop playsinline>
+                        <source src="mapResources/elder_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="mountain-video" muted loop playsinline>
+                        <source src="mapResources/mtn_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="hextech-video" muted loop playsinline>
+                        <source src="mapResources/hex_drake.mp4" type="video/mp4">
+                    </video>
+                    <video id="chemtech-video" muted loop playsinline>
+                        <source src="mapResources/chem_drake.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Background slideshow
+            const images = document.querySelectorAll('.bg-slideshow img');
+            let currentIndex = 0;
+
+            function nextImage() {
+                images[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % images.length;
+                images[currentIndex].classList.add('active');
+            }
+
+            setInterval(nextImage, 5000);
+
+            // Dragon video interactions
+            const defaultMap = document.getElementById('default-map');
+            const dragonCards = document.querySelectorAll('.ability-card');
+            const videos = {
+                ocean: document.getElementById('ocean-video'),
+                infernal: document.getElementById('infernal-video'),
+                cloud: document.getElementById('cloud-video'),
+                elder: document.getElementById('elder-video'),
+                mountain: document.getElementById('mountain-video'),
+                hextech: document.getElementById('hextech-video'),
+                chemtech: document.getElementById('chemtech-video')
+            };
+
+            function resetAllVideos() {
+                defaultMap.style.opacity = '1';
+                Object.values(videos).forEach(video => {
+                    video.pause();
+                    video.classList.remove('active');
+                });
+            }
+
+            dragonCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const dragonType = card.getAttribute('data-dragon');
+                    if (videos[dragonType]) {
+                        resetAllVideos();
+                        defaultMap.style.opacity = '0';
+                        videos[dragonType].classList.add('active');
+                        videos[dragonType].currentTime = 0;
+                        videos[dragonType].play().catch(e => {
+                            console.error('Error playing video:', e);
+                        });
+                    }
+                });
+
+                card.addEventListener('mouseleave', resetAllVideos);
+            });
+
+            // Initial reset
+            resetAllVideos();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #e4e4e4;
+            background-color: #0A1428;
+            overflow-x: hidden;
+        }
+
+        .mainBG {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(120deg, #0A1428 0%, #091428 100%);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .mainBG::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url("LanesResources/MidLane2.jpg");
+            opacity: 0.3;
+        }
+
+        .BG {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .BG-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #C89B3C;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #F0E6D2;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .lane-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .lane-card {
+            padding: 1.5rem;
+            background: rgba(10, 20, 40, 0.8);
+            border-radius: 6px;
+            border: 1px solid rgba(200, 155, 60, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .lane-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(200, 155, 60, 0.4);
+        }
+
+        .lane-title {
+            color: #C89B3C;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .map-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border: 1px solid rgba(200, 155, 60, 0.2);
+        }
+
+        .map {
+            width: 100%;
+            height: 400px;
+            background: #091428;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map img{
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .map video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .map video {
+            display: none;
+        }
+
+        .map video.active {
+            display: block; 
+            z-index: 2; 
+        }
+
+        .navigation-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .nav-button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            background: rgba(200, 155, 60, 0.1);
+            border: 2px solid #C89B3C;
+            border-radius: 6px;
+            color: #C89B3C;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-button:hover {
+            background: rgba(200, 155, 60, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(200, 155, 60, 0.2);
+        }
+                
+        .site-footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .site-footer img {
+            height: 50px;
+            margin: 0 1rem;
+            vertical-align: middle;
+        }
+
+        .site-footer .credits {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .lane-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mainBG"></div>
+    
+    <section class="BG">
+        <div class="BG-content">
+            <h1 class="title">MID LANE</h1>
+            <p class="subtitle">Central Control, Versatility</p>
+            
+            <div class="lane-overview">
+                <div class="lane-card">
+                    <h3 class="lane-title">Central Role</h3>
+                    <p>Mid laners gain experience quickly by playing solo, allowing them to level up faster than others.</p>
+                </div>
+                <div class="lane-card">
+                    <h3 class="lane-title">Ganking Possibilities</h3>
+                    <p>Their central position enables them to assist top or bottom lanes, but they risk leaving their lane vulnerable.</p>
+                </div>
+                <div class="lane-card">
+                    <h3 class="lane-title">Gank Vulnerability</h3>
+                    <p>Mid laners are prime targets for ganks from multiple sides, requiring careful positioning and awareness.</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map">
+                    
+                    <img src="LanesResources/midlanemap.jpg" alt="Lane Positions" id="default-map">
+                    
+                    <video id="CentralRole" muted loop playsinline>
+                        <source src="LanesResources/MidLaneVid1.mp4" type="video/mp4">
+                    </video>
+                    
+                    <video id="GankPossibilities" muted loop playsinline>
+                        <source src="LanesResources/MidLaneVid2.mp4" type="video/mp4">
+                    </video>
+                    
+                    <video id="GankVulnerable" muted loop playsinline>
+                        <source src="LanesResources/MidLaneVid3.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <a href="TopLane.html" class="nav-button">Top Lane</a>
+                <a href="BottomLane.html" class="nav-button">Bottom Lane</a>
+            </div>
+
+            <footer class="site-footer">
+                <ul>
+                    <li>
+                        <h2>Copyrights &copy;</h2>
+                        <img src="../MainResources/riot.png" alt="Riot Games Logo">
+                        <img src="../MainResources/LOL.png" alt="League of Legends Logo">
+                        <p class="credits">The images and videos used are not owned by the maker of this page and is credited to the rightful owners</p>
+                        <p class="credits"><i>T1 Faker </i>https://www.youtube.com/watch?v=Qy_6LXW-enM&t=337s</p>
+                        <p class="credits">All Rights Reserved&reg; 2024</p>
+                    </li>
+                </ul>
+            </footer>
+
+        </div>
+    </section>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+    const laneCards = document.querySelectorAll('.lane-card');
+    const defaultMap = document.getElementById('default-map');
+    const CentralRoleVid = document.getElementById('CentralRole');
+    const GankPossVid = document.getElementById('GankPossibilities');
+    const GankVulnerableVid = document.getElementById('GankVulnerable');
+
+    laneCards[0].setAttribute('data-video', 'central');
+    laneCards[1].setAttribute('data-video', 'ganking');
+    laneCards[2].setAttribute('data-video', 'vulnerability');
+
+    function resetDisplay() {
+        defaultMap.style.display = 'block';
+        CentralRoleVid.pause();
+        GankPossVid.pause();
+        GankVulnerableVid.pause();
+        CentralRoleVid.classList.remove('active');
+        GankPossVid.classList.remove('active');
+        GankVulnerableVid.classList.remove('active');
+    }
+
+    laneCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            resetDisplay(); 
+            defaultMap.style.display = 'none';
+            
+            const videoType = card.getAttribute('data-video');
+            let videoToPlay;
+
+            switch(videoType) {
+                case 'central':
+                    videoToPlay = CentralRoleVid;
+                    break;
+                case 'ganking':
+                    videoToPlay = GankPossVid;
+                    break;
+                case 'vulnerability':
+                    videoToPlay = GankVulnerableVid;
+                    break;
+            }
+            
+            if (videoToPlay) {
+                videoToPlay.classList.add('active');
+                videoToPlay.currentTime = 0;
+                videoToPlay.play();
+            }
+        });
+
+        card.addEventListener('mouseleave', resetDisplay);
+    });
+    resetDisplay();
+});
+    </script>
+
+</body>
+</html>
